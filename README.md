@@ -1,18 +1,12 @@
-# MugLab — Prototype 01
+# MugLab 0.2 — Portia study
 
-A self-contained browser-based 3D facial reference tool. No build step, external libraries, model downloads, accounts or network requests.
+Open index.html in a JavaScript-enabled browser, or publish it with GitHub Pages. No build step or external dependencies.
 
-## Run
-Open `index.html` in a browser that permits local HTML/JavaScript, or publish it as a static website (e.g. GitHub Pages). For iPad, a hosted HTTPS page is recommended; the Files app's preview may not execute JavaScript.
+## Changes
+- New procedural head with larger cranium, broader feline eyes, tapered brows, simplified lips and ear forms, and a revised nose, jaw and neck.
+- Ink mode (default): flat grayscale features and two-tone directional lighting. Clay, Color and Cel remain available.
+- Responsive layout stacks at 900px for portrait tablets.
+- All existing expression, region, light, camera, save/load and PNG controls retained.
 
-## Controls
-- Drag to orbit; scroll/pinch to zoom; shift-drag/two-finger drag to pan.
-- Choose Whole, Upper, Lower, Right, Left or a quadrant, then select an expression and adjust intensity. Left/right are the character's own.
-- Changing intensity on mixed selected regions preserves their individual presets. Choosing a new preset replaces them. The jaw is shared; region recipes blend across the center.
-- Set eye direction, key-light azimuth/elevation and ambient fill. Use view and material presets. Export the current viewport as PNG.
-- Saved expressions (including gaze) are stored locally in the browser when permitted, otherwise retained for that session.
-
-## Implementation and limitations
-The head is a procedural 3D surface with separately generated eyelid/eye, brow, lip, teeth and ear meshes, not a sculpted JMinim model or production facial rig. The mouth is an approximate curved surface rather than a fully modeled oral cavity. No GLB/VRM import or character editor yet. The current renderer uses native WebGL where available and a depth-buffered JavaScript/Canvas fallback elsewhere. The fallback is lower-resolution and may be slower on mobile. Native WebGL and physical iPad testing remain outstanding; Chromium software-rendering controls have been tested.
-
-The expression library is defined in `presets` and the model in `makeHead()` in the single HTML file. Future versions can replace the procedural model with a custom sculpted head and facial blend shapes.
+## Limitations
+This is an experimental procedural sculpt, not a rigged production model or exact Portia likeness. Facial features are curved surface patches; the mouth is a surface representation, not a true open oral cavity. Jaw remains shared. WebGL is preferred; a software rasterizer is provided. Software fallback was tested in Chromium with all presets, mixed regions, reset and PNG download. Physical iPad and native WebGL remain unverified. Local presets are origin-specific.
